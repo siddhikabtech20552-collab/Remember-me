@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#fffaf5">
+
+    <title>Remember Me ☁️</title>
+
+   <link rel="icon" type="image/png" href="icon.png">
+
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+       <div class="logo">
+
+       <h2>Remember Me</h2>
+
+       </div>
+
+        <p class="sidebar-heading">YOUR SPACE</p>
+
+        <nav>
+
+            <button class="nav-btn active"
+                    data-section="dashboard">
+                🏡 Dashboard
+            </button>
+
+            <button class="nav-btn"
+                    data-section="tasks">
+                ☁️ Daily Tasks
+            </button>
+
+            <button class="nav-btn"
+                    data-section="loved">
+                💗 Loved Ones
+            </button>
+
+            <button class="nav-btn"
+                    data-section="birthdays">
+                🎂 Birthdays
+            </button>
+
+            <button class="nav-btn"
+                    data-section="anniversaries">
+                💍 Anniversaries
+            </button>
+
+            <button class="nav-btn"
+                    data-section="meetings">
+                📅 Meetings
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p class="sidebar-heading">PERSONALISE</p>
+
+            <label for="themeSelect">Colour palette</label>
+
+            <select id="themeSelect">
+
+                <option value="light">Light</option>
+
+                <option value="dark">Dark</option>
+
+                <option value="lovely">Lovely</option>
+
+            </select>
+
+            <label for="fontSelect">Font style</label>
+
+            <select id="fontSelect">
+
+                <option value="arial">Arial</option>
+
+                <option value="calligraphy">Calligraphy</option>
+
+            </select>
+
+            <button id="installBtn" class="install-btn" hidden>
+                📲 Install Remember Me
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button id="menuBtn" class="menu-btn">
+                ☰
+            </button>
+
+            <div>
+
+                <h1 id="pageTitle">Your little space ☁️</h1>
+
+                <p id="todayDate"></p>
+
+            </div>
+
+            <button id="notificationBtn" class="notification-btn">
+                🔔
+            </button>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="page active">
+
+            <div class="welcome-card">
+
+                <div>
+
+                    <p class="small-heading">
+                        A LITTLE REMINDER
+                    </p>
+
+                    <h2>Make room for what matters. ♡</h2>
+
+                    <p>
+                        Every little thing you remember
+                        makes a difference.
+                    </p>
+
+                </div>
+
+                <div class="welcome-cloud">☁️</div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <span>☁️</span>
+
+                    <h3 id="totalTasks">0</h3>
+
+                    <p>Total Tasks</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>✨</span>
+
+                    <h3 id="completedTasks">0</h3>
+
+                    <p>Completed</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>⏳</span>
+
+                    <h3 id="pendingTasks">0</h3>
+
+                    <p>Pending</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+
+                <h2>Today's Tasks</h2>
+
+                <button class="text-btn"
+                        onclick="showSection('tasks')">
+                    View all →
+                </button>
+
+            </div>
+
+            <div id="dashboardTasks" class="task-list"></div>
+
+
+            <div class="section-heading">
+
+                <h2>Upcoming Reminders</h2>
+
+            </div>
+
+            <div id="upcomingReminders" class="reminder-list"></div>
+
+        </section>
+
+
+        <!-- DAILY TASKS -->
+
+        <section id="tasks" class="page">
+
+            <div class="section-heading">
+
+                <h2>Your Daily Tasks ☁️</h2>
+
+                <button class="primary-btn"
+                        onclick="openForm('taskForm')">
+                    + Add Task
+                </button>
+
+            </div>
+
+
+            <div class="calendar-card">
+
+                <div class="calendar-header">
+
+                    <button id="prevMonth">←</button>
+
+                    <h2 id="monthYear"></h2>
+
+                    <button id="nextMonth">→</button>
+
+                </div>
+
+                <div class="calendar-weekdays">
+
+                    <span>Sun</span>
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+
+                </div>
+
+                <div id="calendarDays" class="calendar-days"></div>
+
+            </div>
+
+
+            <div class="section-heading">
+
+                <h2 id="selectedDateHeading">Tasks</h2>
+
+            </div>
+
+            <div id="taskList" class="task-list"></div>
+
+
+            <div class="legend">
+
+                <p>☁️ Not important</p>
+
+                <p>🌫️ Mildly important</p>
+
+                <p>⛈️ Important</p>
+
+                <p>🌧️ Delayed</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOVED ONES -->
+
+        <section id="loved" class="page">
+
+            <div class="section-heading">
+
+                <h2>People Who Matter 💗</h2>
+
+                <button class="primary-btn"
+                        onclick="openForm('lovedForm')">
+                    + Add Reminder
+                </button>
+
+            </div>
+
+            <div id="lovedList" class="reminder-list"></div>
+
+        </section>
+
+
+        <!-- BIRTHDAYS -->
+
+        <section id="birthdays" class="page">
+
+            <div class="section-heading">
+
+                <h2>Birthday Calendar 🎂</h2>
+
+                <button class="primary-btn"
+                        onclick="openForm('birthdayForm')">
+                    + Add Birthday
+                </button>
+
+            </div>
+
+            <div id="birthdayList" class="reminder-list"></div>
+
+        </section>
+
+
+        <!-- ANNIVERSARIES -->
+
+        <section id="anniversaries" class="page">
+
+            <div class="section-heading">
+
+                <h2>Special Anniversaries 💍</h2>
+
+                <button class="primary-btn"
+                        onclick="openForm('anniversaryForm')">
+                    + Add Anniversary
+                </button>
+
+            </div>
+
+            <div id="anniversaryList" class="reminder-list"></div>
+
+        </section>
+
+
+        <!-- MEETINGS -->
+
+        <section id="meetings" class="page">
+
+            <div class="section-heading">
+
+                <h2>Meeting Schedule 📅</h2>
+
+                <button class="primary-btn"
+                        onclick="openForm('meetingForm')">
+                    + Add Meeting
+                </button>
+
+            </div>
+
+            <div id="meetingList" class="reminder-list"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- TASK FORM -->
+
+<div class="modal" id="taskForm">
+
+    <div class="modal-content">
+
+        <button class="close-btn"
+                onclick="closeForm('taskForm')">×</button>
+
+        <h2>Add a Task ☁️</h2>
+
+        <form id="addTaskForm">
+
+            <label>Task name</label>
+
+            <input type="text" id="taskName" required>
+
+            <label>Task date</label>
+
+            <input type="date" id="taskDate" required>
+
+            <label>Start date (optional)</label>
+
+            <input type="date" id="taskStart">
+
+            <label>End date (optional)</label>
+
+            <input type="date" id="taskEnd">
+
+            <label>Priority</label>
+
+            <select id="taskPriority">
+
+                <option value="white">☁️ Not important</option>
+
+                <option value="grey">🌫️ Mildly important</option>
+
+                <option value="black">⛈️ Important</option>
+
+                <option value="rain">🌧️ Delayed</option>
+
+            </select>
+
+            <button class="primary-btn full-btn">
+                Save Task
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- LOVED ONES FORM -->
+
+<div class="modal" id="lovedForm">
+
+    <div class="modal-content">
+
+        <button class="close-btn"
+                onclick="closeForm('lovedForm')">×</button>
+
+        <h2>Remember Someone 💗</h2>
+
+        <form id="addLovedForm">
+
+            <label>Name</label>
+
+            <input type="text" id="lovedName" required>
+
+            <label>Reminder</label>
+
+            <input type="text" id="lovedMessage" required>
+
+            <label>Reminder date</label>
+
+            <input type="date" id="lovedDate" required>
+
+            <label>Reminder time</label>
+
+            <input type="time" id="lovedTime" required>
+
+            <label>Remind me how many hours before?</label>
+
+            <input type="number"
+                   id="lovedHours"
+                   min="0"
+                   value="1">
+
+            <button class="primary-btn full-btn">
+                Save Reminder
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- BIRTHDAY FORM -->
+
+<div class="modal" id="birthdayForm">
+
+    <div class="modal-content">
+
+        <button class="close-btn"
+                onclick="closeForm('birthdayForm')">×</button>
+
+        <h2>Birthday Reminder 🎂</h2>
+
+        <form id="addBirthdayForm">
+
+            <label>Name</label>
+
+            <input type="text" id="birthdayName" required>
+
+            <label>Birthday</label>
+
+            <input type="date" id="birthdayDate" required>
+
+            <label>Remind me how many days before?</label>
+
+            <input type="number"
+                   id="birthdayBefore"
+                   min="0"
+                   value="1">
+
+            <button class="primary-btn full-btn">
+                Save Birthday
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ANNIVERSARY FORM -->
+
+<div class="modal" id="anniversaryForm">
+
+    <div class="modal-content">
+
+        <button class="close-btn"
+                onclick="closeForm('anniversaryForm')">×</button>
+
+        <h2>Anniversary Reminder 💍</h2>
+
+        <form id="addAnniversaryForm">
+
+            <label>Person / Occasion</label>
+
+            <input type="text" id="anniversaryName" required>
+
+            <label>Anniversary date</label>
+
+            <input type="date" id="anniversaryDate" required>
+
+            <label>Remind me how many days before?</label>
+
+            <input type="number"
+                   id="anniversaryBefore"
+                   min="0"
+                   value="1">
+
+            <button class="primary-btn full-btn">
+                Save Anniversary
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- MEETING FORM -->
+
+<div class="modal" id="meetingForm">
+
+    <div class="modal-content">
+
+        <button class="close-btn"
+                onclick="closeForm('meetingForm')">×</button>
+
+        <h2>Schedule a Meeting 📅</h2>
+
+        <form id="addMeetingForm">
+
+            <label>Meeting title</label>
+
+            <input type="text" id="meetingName" required>
+
+            <label>Date</label>
+
+            <input type="date" id="meetingDate" required>
+
+            <label>Start time</label>
+
+            <input type="time" id="meetingTime" required>
+
+            <label>End time (optional)</label>
+
+            <input type="time" id="meetingEnd">
+
+            <label>Description</label>
+
+            <textarea id="meetingDescription"></textarea>
+
+            <label>Remind me how many minutes before?</label>
+
+            <input type="number"
+                   id="meetingBefore"
+                   min="0"
+                   value="15">
+
+            <button class="primary-btn full-btn">
+                Save Meeting
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<div id="toast" class="toast"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
